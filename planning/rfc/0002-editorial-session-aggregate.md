@@ -22,7 +22,18 @@ Entre `KnowledgeGapDetected` y `KnowledgeReviewDecided` (PRD, Event Storming) ex
 
 ## Non-Goals
 
-Este RFC no decide el esquema de persistencia concreto (sigue siendo backlog S5), no decide UI, no reabre ADR-0001 ni ADR-0002, y — a diferencia de la versión anterior de este documento — **no compromete un modelo de estados concreto ni la existencia misma del aggregate**. No se introduce ningún nombre de estado específico (como el descartado `AwaitingKnowledgeMediation`) salvo que el Spike demuestre, con código real, que hace falta.
+Este RFC existe para acotar, no para decidir. Explícitamente, este documento **no decide**:
+
+- Si `EditorialSession` existirá finalmente como concepto de dominio.
+- Cuál será el Aggregate Root definitivo, si es que corresponde tener uno.
+- Si existirá un único Aggregate Root o si la coordinación queda repartida entre varios bounded contexts independientes.
+- Nombres de estados internos o del ciclo de vida (ningún nombre propuesto en la sección de hipótesis, incluido cualquier estado descartado como `AwaitingKnowledgeMediation`, está comprometido).
+- APIs públicas de ningún adaptador (`FrameworkAdapter`, `AKEAdapter`, `AthenaLabArchiver`).
+- Persistencia — ni el esquema concreto (backlog S5) ni si hace falta persistencia dedicada en absoluto.
+- La estructura definitiva de entidades, sus campos o sus relaciones.
+- Ninguna decisión ya cerrada en ADR-0001 o ADR-0002 — este RFC no las reabre.
+
+El único objetivo de este RFC es **definir qué evidencia debe producir Spike-001 para comparar objetivamente las hipótesis candidatas (A, B, C) y permitir decidir después, con esa evidencia y no antes, si corresponde promover alguna a ADR.** Cualquier lectura de este documento que se use para justificar una decisión de diseño durante el Spike está mal aplicada — el Spike responde, este RFC solo pregunta.
 
 ## Hipótesis candidatas a testear en el Spike
 
