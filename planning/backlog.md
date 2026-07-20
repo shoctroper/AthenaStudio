@@ -1,5 +1,24 @@
 # Backlog — Athena Studio
 
+> ## Estado: AthenaStudio en **PAUSED** desde 2026-07-19
+>
+> Studio deja de producir Discovery hasta que AthenaOS complete la definición del ecosistema. **Pausado no es abandonado:** todo lo de abajo sigue vigente como registro; lo que se detiene es la expansión de alcance.
+>
+> **Historial de este documento:**
+>
+> | Fecha | Cambio |
+> |---|---|
+> | 2026-07-17 | Versión inicial (S1-S13) |
+> | 2026-07-19 | Estado PAUSED + corrección de S13 y S5 (deudas T-04 y C-04 de `docs/research/`) |
+>
+> **Correcciones aplicadas en esta pasada** — ambas son actualizaciones de estado, ninguna decisión nueva:
+>
+> - **S13 estaba desactualizado.** Decía "Ejecutar el Spike de dominio de RFC-0002… prerequisito de entrada a Fase 1". El Spike **se ejecutó parcialmente** (Etapas 1-3: scaffolding neutral, Hipótesis A, Hipótesis B) y **está pausado**. La Hipótesis C nunca se implementó. Fase 1 ya no es la fase siguiente. Ver `docs/research/EVIDENCE_INDEX.md` E-S1-06…13.
+> - **S5 entró en tensión con un invariante posterior.** El invariante *"Editorial Case pertenece a Athena Core"* (2026-07-18) puede haber invalidado la Hipótesis A de RFC-0002 sin que ningún documento lo declare. Ver `docs/research/CONTRADICTION_ANALYSIS.md` C-04.
+>
+> **Documentos que afecta esta actualización:** `planning/roadmap.md` (ya subordinado), `planning/spikes/README.md` (actualizado en la misma pasada).
+> **Documentos que quedan pendientes:** `planning/rfc/0002-editorial-session-aggregate.md` sigue `Proposed` y congelado — no puede autoajustarse al invariante posterior. Requiere decisión del stakeholder.
+
 ## Propósito
 
 Lista de tareas concretas pendientes, sin compromiso de orden ni fecha. El orden vive en `roadmap.md`; el backlog captura los huecos (`S1`, `S2`...) antes de que se conviertan en RFC/ADR o en trabajo planificado. Numeración `S` propia de Studio, independiente de los `G` de AthenaFramework y de cualquier numeración futura de AKE.

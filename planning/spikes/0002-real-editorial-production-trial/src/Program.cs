@@ -150,3 +150,163 @@ else
 
 Console.WriteLine();
 Console.WriteLine($"=== TIEMPO DE EJECUCIÓN DEL PIPELINE (Sección 7.1/7.4, no incluye preparación de Knowledge): {sw.ElapsedMilliseconds} ms ===");
+
+// ============================================================================
+// Experimento "Editorial Package Validation" — corre el pipeline REAL una vez
+// por cada derivación de formato, reutilizando el mismo Topic/Audience/Blueprint
+// y el mismo Knowledge de 1B. No comparte estado entre corridas (Framework no
+// tiene ningún mecanismo para eso hoy) — cada RunAsync recalcula Planning/
+// Knowledge/Thinking de forma independiente. Esto es intencional: no se
+// construye ningún mecanismo de "razonar una vez, generar N veces" en este
+// experimento (así lo pidió Mario) — se registra, como evidencia, si el
+// resultado determinista de Planning/Thinking efectivamente coincide entre
+// las 5 corridas o no.
+static async Task RunPackageExperimentAsync(string? apiKey)
+{
+    var request = new EditorialRequest(
+        Topic: "¿La IA está cambiando realmente la fotografía o solo las herramientas del fotógrafo?",
+        SuggestedBlueprintId: Case1BKnowledgeRepository.BlueprintId,
+        Audience: "Creadores de contenido y fotógrafos con experiencia práctica, interesados en tecnología");
+
+    Console.WriteLine();
+    Console.WriteLine("=== INPUT DEL OPERADOR (Editorial Package Validation) ===");
+    Console.WriteLine($"Idea/Topic: {request.Topic}");
+    Console.WriteLine("Intención: informar.");
+    Console.WriteLine($"Audiencia: {request.Audience}");
+    Console.WriteLine("Contexto: el operador es fotógrafo y usa IA como desarrollador de software, pero no en su propia fotografía.");
+    Console.WriteLine("Tono: conversacional.");
+    Console.WriteLine("Objetivo de publicación: todas las plataformas del Package (Blog, YouTube long-form, Shorts, TikTok/Reels, Podcast).");
+    Console.WriteLine("NOTA: Intención/Contexto/Tono/Objetivo de publicación no tienen campo real en EditorialRequest — se documentan aquí, no llegan al pipeline (mismo hallazgo de 1A/1B).");
+
+    var formats = new[]
+    {
+        PackageFormat.Blog, PackageFormat.YouTubeLongForm, PackageFormat.Shorts,
+        PackageFormat.TikTokReels, PackageFormat.Podcast
+    };
+
+    var summaries = new List<(PackageFormat Format, string Angle, int ClaimCount, string Lifecycle, double FidelityScore, int Findings, long Ms, string RawText)>();
+
+    using var httpClient = new HttpClient();
+
+    foreach (var format in formats)
+    {
+        Console.WriteLine();
+        Console.WriteLine($"##################### DERIVACIÓN: {format} #####################");
+
+        var repository = new Case1BKnowledgeRepository();
+        var orchestrator = new EditorialCaseOrchestrator(
+            planning: new PlanningEngine(new InMemoryBlueprintCatalog()),
+            knowledge: new StubKnowledgeEngine(repository),
+            thinking: new ThinkingEngine(),
+            contextBuilder: new StubContextBuilder(),
+            promptBuilder: new PromptBuilder(),
+            generationProvider: new StudioPackageGenerationProvider(httpClient, apiKey, "gemini-flash-latest", format),
+            qualityReview: new QualityReviewEngine(new GeminiEvaluationProvider(httpClient, apiKey, "gemini-flash-latest")),
+            recovery: new RecoveryEngine(),
+            caseRepository: new InMemoryEditorialCaseRepository());
+
+        var recorder = new ExecutionTraceRecorder();
+        var sw = Stopwatch.StartNew();
+        var result = await orchestrator.RunAsync(request, recorder);
+        sw.Stop();
+
+        var angle = result.Plan?.Angle ?? "(sin Plan)";
+        var claimCount = result.ReasoningOutput?.Evidentiary?.OutcomeOrNull() is Athena.Domain.Reasoning.CapabilityOutcome<Athena.Domain.Reasoning.EvidenceAssessment>.Success s
+            ? s.Value.Claims.Count : 0;
+        var lifecycleName = result.Lifecycle.GetType().Name;
+        var fidelity = result.Verdict?.EditorialFidelityScore ?? -1;
+        var findingsCount = result.Verdict?.Findings.Count ?? -1;
+        var rawText = result.Draft?.RawText ?? "(sin Draft)";
+
+        Console.WriteLine($"Lifecycle: {lifecycleName}" + (result.Lifecycle is Athena.Domain.ValueObjects.Lifecycle.Aborted ab2 ? $" -- {ab2.Reason}" : ""));
+        Console.WriteLine($"Angle: {angle}");
+        Console.WriteLine($"Claims (Evidentiary): {claimCount}");
+        if (result.Verdict is not null)
+        {
+            Console.WriteLine($"EditorialFidelityScore: {fidelity:0.00} | Findings: {findingsCount} | Decision: {result.Verdict.Decision}");
+        }
+        Console.WriteLine($"Tiempo: {sw.ElapsedMilliseconds} ms");
+        Console.WriteLine();
+        Console.WriteLine("--- CONTENIDO GENERADO ---");
+        Console.WriteLine(rawText);
+        if (result.Draft is not null)
+        {
+            Console.WriteLine();
+            Console.WriteLine($"ReferencedClaimIds ({result.Draft.ReferencedClaimIds.Count}): {string.Join(", ", result.Draft.ReferencedClaimIds)}");
+            Console.WriteLine($"AcknowledgedDisputedClaimIds ({result.Draft.AcknowledgedDisputedClaimIds.Count}): {string.Join(", ", result.Draft.AcknowledgedDisputedClaimIds)}");
+            Console.WriteLine($"HonoredBeatClaimIds ({result.Draft.HonoredBeatClaimIds.Count}): {string.Join(", ", result.Draft.HonoredBeatClaimIds)}");
+        }
+
+        summaries.Add((format, angle, claimCount, lifecycleName, fidelity, findingsCount, sw.ElapsedMilliseconds, rawText));
+    }
+
+    Console.WriteLine();
+    Console.WriteLine("=== CONSISTENCIA DEL NÚCLEO RAZONADO ENTRE DERIVACIONES ===");
+    var distinctAngles = summaries.Select(s => s.Angle).Distinct().ToList();
+    var distinctClaimCounts = summaries.Select(s => s.ClaimCount).Distinct().ToList();
+    Console.WriteLine($"Angles distintos entre las 5 corridas: {distinctAngles.Count} -> {string.Join(" | ", distinctAngles)}");
+    Console.WriteLine($"Cantidad de Claims (Evidentiary) por corrida: {string.Join(", ", summaries.Select(s => $"{s.Format}={s.ClaimCount}"))}");
+    Console.WriteLine();
+    Console.WriteLine("=== RESUMEN POR FORMATO ===");
+    foreach (var s in summaries)
+    {
+        Console.WriteLine($"{s.Format,-14} Lifecycle={s.Lifecycle,-22} Fidelity={s.FidelityScore:0.00} Findings={s.Findings} Tiempo={s.Ms}ms");
+    }
+}
+
+
+// Corre UNA sola derivación del experimento "Editorial Package Validation" (para no exceder
+// límites de tiempo de ejecución de una sola invocación) — mismo Topic/Audience/Knowledge que
+// RunPackageExperimentAsync, resultado imprimible por separado y luego comparable a mano/con un
+// script externo entre las 5 corridas independientes.
+static async Task RunPackageOneAsync(string? apiKey, PackageFormat format)
+{
+    var request = new EditorialRequest(
+        Topic: "¿La IA está cambiando realmente la fotografía o solo las herramientas del fotógrafo?",
+        SuggestedBlueprintId: Case1BKnowledgeRepository.BlueprintId,
+        Audience: "Creadores de contenido y fotógrafos con experiencia práctica, interesados en tecnología");
+
+    using var httpClient = new HttpClient();
+    var repository = new Case1BKnowledgeRepository();
+    var orchestrator = new EditorialCaseOrchestrator(
+        planning: new PlanningEngine(new InMemoryBlueprintCatalog()),
+        knowledge: new StubKnowledgeEngine(repository),
+        thinking: new ThinkingEngine(),
+        contextBuilder: new StubContextBuilder(),
+        promptBuilder: new PromptBuilder(),
+        generationProvider: new StudioPackageGenerationProvider(httpClient, apiKey, "gemini-flash-latest", format),
+        qualityReview: new QualityReviewEngine(new GeminiEvaluationProvider(httpClient, apiKey, "gemini-flash-latest")),
+        recovery: new RecoveryEngine(),
+        caseRepository: new InMemoryEditorialCaseRepository());
+
+    var recorder = new ExecutionTraceRecorder();
+    var sw = Stopwatch.StartNew();
+    var result = await orchestrator.RunAsync(request, recorder);
+    sw.Stop();
+
+    var angle = result.Plan?.Angle ?? "(sin Plan)";
+    var claimCount = result.ReasoningOutput?.Evidentiary?.OutcomeOrNull() is Athena.Domain.Reasoning.CapabilityOutcome<Athena.Domain.Reasoning.EvidenceAssessment>.Success s
+        ? s.Value.Claims.Count : 0;
+
+    Console.WriteLine($"##################### DERIVACIÓN: {format} #####################");
+    Console.WriteLine($"Lifecycle: {result.Lifecycle.GetType().Name}" + (result.Lifecycle is Athena.Domain.ValueObjects.Lifecycle.Aborted ab3 ? $" -- {ab3.Reason}" : ""));
+    Console.WriteLine($"Angle: {angle}");
+    Console.WriteLine($"Claims (Evidentiary): {claimCount}");
+    if (result.Verdict is not null)
+    {
+        Console.WriteLine($"EditorialFidelityScore: {result.Verdict.EditorialFidelityScore:0.00} | Findings: {result.Verdict.Findings.Count} | Decision: {result.Verdict.Decision}");
+        foreach (var finding in result.Verdict.Findings)
+            Console.WriteLine($"  - {finding.Kind} (Claim {finding.ClaimId}): {finding.Detail}");
+    }
+    Console.WriteLine($"Tiempo: {sw.ElapsedMilliseconds} ms");
+    Console.WriteLine();
+    Console.WriteLine("--- CONTENIDO GENERADO ---");
+    Console.WriteLine(result.Draft?.RawText ?? "(sin Draft)");
+    if (result.Draft is not null)
+    {
+        Console.WriteLine();
+        Console.WriteLine($"ReferencedClaimIds ({result.Draft.ReferencedClaimIds.Count}): {string.Join(", ", result.Draft.ReferencedClaimIds)}");
+        Console.WriteLine($"AcknowledgedDisputedClaimIds ({result.Draft.AcknowledgedDisputedClaimIds.Count}): {string.Join(", ", result.Draft.AcknowledgedDisputedClaimIds)}");
+        Console.WriteLine($"HonoredBeatClaimIds ({result.Draft.HonoredBeatClaimIds.Count}): {string.Join(", ", result.Draft.HonoredBeatClaimIds)}");
+    }
+}

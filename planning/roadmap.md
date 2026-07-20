@@ -1,5 +1,18 @@
 # Roadmap — Athena Studio
 
+> **Subordinado a [`ATHENA_ECOSYSTEM_ROADMAP.md`](ATHENA_ECOSYSTEM_ROADMAP.md) desde 2026-07-18.**
+>
+> Tras el cierre de Product Discovery (`docs/product/ATHENA_EDITORIAL_PACKAGE_DISCOVERY_REVIEW.md`), el orden de las grandes piezas lo dicta el roadmap de ecosistema, no este archivo. Las fases de abajo **siguen siendo válidas en contenido** — ninguna se descarta, ninguna se reinterpreta — pero **todas quedan detrás de la Operationalization Phase**, porque todas asumen un Editorial Case que persiste después de la corrida, y hoy ninguno persiste (Hallazgo C15: 2 de 5 derivaciones quedaron inaccesibles en la corrida real).
+>
+> Cambios de estado, en concreto:
+>
+> - **Fase 1 (Editorial Orchestration) está pausada**, no cerrada ni descartada. Spike-001, RFC-0002 y las Hipótesis A/B/C permanecen intactos y sin reinterpretar. La evidencia de Spike-002 sobre consistencia sin estado compartido **no responde** la pregunta de RFC-0002 — la roza y nada más.
+> - **Fases 2 y 3** se reordenan detrás de la Operationalization Phase.
+> - **Fase 4 (AKE)** sigue bloqueada externamente, sin cambios; Spike-002 le agregó alcance (mantener hechos vigentes, no solo llenar huecos) pero no la desbloqueó.
+> - **Fase 5** sin cambios — sigue siendo el objetivo del Charter.
+>
+> Nada de este archivo fue editado más allá de este bloque. AthenaFramework v1, RFC-0002 y los ADR-0001/0002 siguen congelados; no se abrió ningún ADR.
+
 ## Propósito
 
 Visión de mediano/largo plazo: en qué orden se construyen las grandes piezas de Studio (no tareas individuales — eso es `backlog.md`).

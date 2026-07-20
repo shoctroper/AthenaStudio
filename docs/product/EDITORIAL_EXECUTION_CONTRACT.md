@@ -79,6 +79,30 @@ Aprobación humana
 
 ### Output publicable
 
+> **⚠ ADVERTENCIA DE USO — 2026-07-19.** Esta definición es **procedimental y demostradamente insuficiente**, y este documento sigue siendo la referencia de evaluación citada por los work packages de ambos Spikes. **Evaluar un caso futuro contra esta sección produciría un falso positivo.**
+>
+> **Contraejemplo real:** en la corrida de validación del Package, la derivación de Shorts obtuvo `EditorialFidelityScore 1.00`, cero findings, y cumpliría los tres criterios de abajo — y es **impublicable**: comprimió los 7 Claims en 55 segundos donde correspondían 1-2, y se lee denso y acelerado. Quality Review no lo penaliza porque mide fidelidad, no ritmo.
+>
+> **Criterios de aceptación que la evidencia sí sostiene** — siete dimensiones, de las cuales estas tres son necesarias pero **no suficientes**:
+>
+> | # | Dimensión | Estado |
+> |---|---|---|
+> | D1 | Corrección factual | Cubierta (`KnownFact`/`TrustTier`/`Provenance` + validación humana) |
+> | D2 | Fidelidad a los Claims | Cubierta **parcialmente** — no alcanza los campos de Publishing Metadata |
+> | D3 | Adecuación a la audiencia | **Sin mecanismo** |
+> | D4 | Potencial de retención | **Sin mecanismo** — es la dimensión que reprobó el Short |
+> | D5 | Reducción de trabajo del creador | **Sin mecanismo y sin un solo dato** |
+> | D6 | Consistencia de identidad | **Sin mecanismo** en su mitad externa |
+> | D7 | Preparación para la plataforma | **Sin mecanismo** — medir contra la ventana de rendimiento, nunca contra el límite técnico |
+>
+> Definición completa y su evidencia: [`ATHENA_EDITORIAL_PACKAGE_PRODUCT_DEFINITION.md`](ATHENA_EDITORIAL_PACKAGE_PRODUCT_DEFINITION.md) §4.
+>
+> **Por qué esta advertencia y no una reescritura:** la extensión de esta sección fue propuesta en `planning/spikes/0002-.../product-pause-guion-vs-articulo.md` §3 y **nunca se ejecutó**; ejecutarla es una decisión de producto que Studio, en estado PAUSED, no toma. La advertencia evita el falso positivo sin comprometer una definición nueva.
+>
+> **Documentos que afecta:** ambos work packages de Spike (lo citan como referencia de evaluación).
+> **Documentos que quedan pendientes:** la extensión propuesta de esta §3.
+> **Referencias:** `docs/research/CONTRADICTION_ANALYSIS.md` C-07 · `EPISTEMIC_REVIEW.md` T-01 · `EVIDENCE_INDEX.md` E-S2-19, E-S2-23.
+
 Todo lo del output mínimo, más:
 
 - Aprobación humana explícita registrada (quién, cuándo, por qué).
