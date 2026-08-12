@@ -1,0 +1,327 @@
+{
+  "planning/spikes/0001-editorial-orchestration-aggregate/src/AkeStub/AkeStubClient.cs": {
+    "mtime": 1784428599.1960301,
+    "ast_hash": "bfa23b1039299fc4f79b3b5c5b92bfc6",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/src/EditorialOrchestrationHarness.cs": {
+    "mtime": 1784427929.27897,
+    "ast_hash": "804d1c0063240d89a2a1aa709878a54d",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/src/Etapa1_ScaffoldingNeutral.cs": {
+    "mtime": 1784427948.07246,
+    "ast_hash": "a6a8b94460174e4ca95f7eb35e953af5",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/src/Etapa2_HipotesisA.cs": {
+    "mtime": 1784428631.5409262,
+    "ast_hash": "eb3c2e68de32a4d9a550e4c983f1b46c",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/src/Etapa3_HipotesisB.cs": {
+    "mtime": 1784428988.4694238,
+    "ast_hash": "11d304b6c4f1445f7f219a7f5db1028e",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/src/FrameworkPorts/EmptyKnowledgeRepository.cs": {
+    "mtime": 1784428581.9464192,
+    "ast_hash": "8cd5eee4760a2c2c6cf01d7b58cb4a5e",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/src/FrameworkPorts/NeverCalledProviders.cs": {
+    "mtime": 1784427919.8427007,
+    "ast_hash": "dc5a9bde4fac9b444702475efc8e2431",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/src/FrameworkPorts/SimplePassthroughProviders.cs": {
+    "mtime": 1784428591.3552096,
+    "ast_hash": "7acd9d06670f1a430c31be212e8adfa6",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/src/HypothesisA/EditorialSessionAggregateA.cs": {
+    "mtime": 1784428606.1489625,
+    "ast_hash": "20f592a4ef7c76bc2ded43e316e662d1",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/src/HypothesisB/KnowledgeMediationStore.cs": {
+    "mtime": 1784428966.1031156,
+    "ast_hash": "716519a644a0bad448863a112c54d7ce",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/src/Studio.Spike001.csproj": {
+    "mtime": 1784427889.254408,
+    "ast_hash": "6532cc0909cae4e9a4a4bb48361e284e",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0002-real-editorial-production-trial/src/Case1BKnowledgeRepository.cs": {
+    "mtime": 1784433240.5619452,
+    "ast_hash": "b002fd63a2147f61b2b27a9f21f2bd32",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0002-real-editorial-production-trial/src/Case1KnowledgeRepository.cs": {
+    "mtime": 1784431596.1387057,
+    "ast_hash": "8d7c2aae5c023546eb10381b8377d231",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0002-real-editorial-production-trial/src/Program.cs": {
+    "mtime": 1784435774.0804548,
+    "ast_hash": "6bff38a58bbb7a62d6b689de1f9c4c61",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0002-real-editorial-production-trial/src/Studio.Spike002.csproj": {
+    "mtime": 1784431541.7240548,
+    "ast_hash": "d23cebf271382c97f7c8508a422c9b90",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0002-real-editorial-production-trial/src/StudioGeminiGenerationProvider.cs": {
+    "mtime": 1784431625.4244628,
+    "ast_hash": "1c5c5ea834e23b87196da801e0a15405",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0002-real-editorial-production-trial/src/StudioPackageGenerationProvider.cs": {
+    "mtime": 1784435737.026581,
+    "ast_hash": "74b9335aaac2a6ff2d67ab56f626dd6c",
+    "semantic_hash": ""
+  },
+  "PROJECT_CHARTER.md": {
+    "mtime": 1784333648.8151178,
+    "ast_hash": "ab7404bb00cf639ff6769270c51fab9c",
+    "semantic_hash": ""
+  },
+  "docs/BUILD_READINESS.md": {
+    "mtime": 1784467171.607362,
+    "ast_hash": "02da6221c3fecd5c5c25ad4b17069033",
+    "semantic_hash": ""
+  },
+  "docs/INDEX.md": {
+    "mtime": 1784466979.9795322,
+    "ast_hash": "56a97e8083334293dcf8948220dcd3f5",
+    "semantic_hash": ""
+  },
+  "docs/PENDING_ECOSYSTEM_REVIEW.md": {
+    "mtime": 1784467227.1088736,
+    "ast_hash": "f45de25ed234684bf1f7eed191dd8e66",
+    "semantic_hash": ""
+  },
+  "docs/architecture/ARCHITECTURE.md": {
+    "mtime": 1784334415.169821,
+    "ast_hash": "33eaf06beb9c0d082243826bef568a91",
+    "semantic_hash": ""
+  },
+  "docs/prd/PRD.md": {
+    "mtime": 1784334382.838812,
+    "ast_hash": "09236cfe2c3d1e7e9f415a2e0c030111",
+    "semantic_hash": ""
+  },
+  "docs/product/ATHENA_EDITORIAL_PACKAGE.md": {
+    "mtime": 1784466908.3270438,
+    "ast_hash": "8c6d2b84c486cbb6fc16dc1a88712428",
+    "semantic_hash": ""
+  },
+  "docs/product/ATHENA_EDITORIAL_PACKAGE_DISCOVERY_REVIEW.md": {
+    "mtime": 1784437051.153358,
+    "ast_hash": "94de2d44ef6125f564ffbca5c4a9e78b",
+    "semantic_hash": ""
+  },
+  "docs/product/ATHENA_EDITORIAL_PACKAGE_PRODUCT_DEFINITION.md": {
+    "mtime": 1784436658.030314,
+    "ast_hash": "d3c803a9fdd69d673e0ef360bbd9f9b7",
+    "semantic_hash": ""
+  },
+  "docs/product/EDITORIAL_EXECUTION_CONTRACT.md": {
+    "mtime": 1784466927.513608,
+    "ast_hash": "52c40bc6b75908d2875c134bb975fe41",
+    "semantic_hash": ""
+  },
+  "docs/research/ATHENA_KNOWLEDGE_GRAPH.md": {
+    "mtime": 1784463216.976864,
+    "ast_hash": "7e6b19c32505ee7b2fbc79a423788b5f",
+    "semantic_hash": ""
+  },
+  "docs/research/ATHENA_OS_DISCOVERY.md": {
+    "mtime": 1784464084.5687172,
+    "ast_hash": "3996601a3586a1359445356ca1c40582",
+    "semantic_hash": ""
+  },
+  "docs/research/CLOSURE_MAP.md": {
+    "mtime": 1784463216.9842725,
+    "ast_hash": "f1ab50d5b4741e070776a983a5b74188",
+    "semantic_hash": ""
+  },
+  "docs/research/CONTRADICTION_ANALYSIS.md": {
+    "mtime": 1784463216.9746828,
+    "ast_hash": "27fe163935b6f212b1fcc356955b1f3d",
+    "semantic_hash": ""
+  },
+  "docs/research/CORPUS_DEPENDENCY_GRAPH.md": {
+    "mtime": 1784463216.981893,
+    "ast_hash": "c0e237ab070deb648860358c24bae41b",
+    "semantic_hash": ""
+  },
+  "docs/research/DECISION_CLOSURE_PLAN.md": {
+    "mtime": 1784463216.987396,
+    "ast_hash": "ea41dbec1fa4ff26e4abd97909794ba8",
+    "semantic_hash": ""
+  },
+  "docs/research/DISCOVERY_LOG.md": {
+    "mtime": 1784464121.2925432,
+    "ast_hash": "340d1dea767ff29b1270d9794b6654cf",
+    "semantic_hash": ""
+  },
+  "docs/research/DOCUMENTATION_AUDIT.md": {
+    "mtime": 1784463216.9801395,
+    "ast_hash": "7cc0ac8b357c6e3f5630f03589349de1",
+    "semantic_hash": ""
+  },
+  "docs/research/DUPLICATED_KNOWLEDGE.md": {
+    "mtime": 1784463216.9759898,
+    "ast_hash": "3f36d3389a5784965021505fb71345b9",
+    "semantic_hash": ""
+  },
+  "docs/research/EPISTEMIC_REVIEW.md": {
+    "mtime": 1784463216.9827158,
+    "ast_hash": "44336b5131a27d4d48f1359929332b0f",
+    "semantic_hash": ""
+  },
+  "docs/research/EVIDENCE_INDEX.md": {
+    "mtime": 1784463216.9689317,
+    "ast_hash": "d154d124326bf6075daa5a18cb394b53",
+    "semantic_hash": ""
+  },
+  "docs/research/EVIDENCE_TRACEABILITY_MATRIX.md": {
+    "mtime": 1784463216.9701364,
+    "ast_hash": "c6b2fe7a352c8bbd5de64500a389c57c",
+    "semantic_hash": ""
+  },
+  "docs/research/FUTURE_DECISION_MAP.md": {
+    "mtime": 1784463216.973677,
+    "ast_hash": "033e5fccb73d816396aa7d420f892afe",
+    "semantic_hash": ""
+  },
+  "docs/research/HYPOTHESIS_STATUS.md": {
+    "mtime": 1784463216.9712954,
+    "ast_hash": "f1bf89dc3ff86a1f4cad0cfb4537913f",
+    "semantic_hash": ""
+  },
+  "docs/research/METHODOLOGY_AUDIT.md": {
+    "mtime": 1784463216.9778788,
+    "ast_hash": "07a365221ddaa331edf198dd590a7e85",
+    "semantic_hash": ""
+  },
+  "docs/research/NEXT_DISCOVERY_QUESTIONS.md": {
+    "mtime": 1784463216.9791245,
+    "ast_hash": "8a39225c180e878644d691b4f79bdf58",
+    "semantic_hash": ""
+  },
+  "docs/research/RESEARCH_BACKLOG.md": {
+    "mtime": 1784464139.4168649,
+    "ast_hash": "f177559626e7472bcf02ec186890bde5",
+    "semantic_hash": ""
+  },
+  "docs/research/RESEARCH_SUMMARY.md": {
+    "mtime": 1784463216.9809408,
+    "ast_hash": "4751e8e026ec187da06bae6e944acd43",
+    "semantic_hash": ""
+  },
+  "docs/research/RISK_REGISTER.md": {
+    "mtime": 1784463216.972399,
+    "ast_hash": "31997dea18592596765b1d186be0bd42",
+    "semantic_hash": ""
+  },
+  "planning/ATHENA_ECOSYSTEM_ROADMAP.md": {
+    "mtime": 1784463099.634465,
+    "ast_hash": "df1521663657a6bec8293a8133d22072",
+    "semantic_hash": ""
+  },
+  "planning/adr/0001-framework-integration-mode.md": {
+    "mtime": 1784333648.8252716,
+    "ast_hash": "0be708f492b5e61669817c7c8b208056",
+    "semantic_hash": ""
+  },
+  "planning/adr/0002-automated-archiving-vs-manual-discipline.md": {
+    "mtime": 1784333648.826026,
+    "ast_hash": "073fc10bd44ba2b4aab92102fdb0ab81",
+    "semantic_hash": ""
+  },
+  "planning/backlog.md": {
+    "mtime": 1784466867.2144566,
+    "ast_hash": "6d25f96516efeea27738bad908b48683",
+    "semantic_hash": ""
+  },
+  "planning/rfc/0001-integration-protocol.md": {
+    "mtime": 1784333648.8239548,
+    "ast_hash": "78a8febc33a00b67941f4f7a78831ad2",
+    "semantic_hash": ""
+  },
+  "planning/rfc/0002-editorial-session-aggregate.md": {
+    "mtime": 1784380476.9249635,
+    "ast_hash": "e7b419d1862d40d034552cb66a648a1c",
+    "semantic_hash": ""
+  },
+  "planning/roadmap.md": {
+    "mtime": 1784437124.209841,
+    "ast_hash": "e9a055adbbb3b16b1aa7f941cae6e8af",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/README.md": {
+    "mtime": 1784427473.5083187,
+    "ast_hash": "e9d91705350af9384edec440d3a09e08",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/log.md": {
+    "mtime": 1784429019.8285918,
+    "ast_hash": "5baab88ca8f507735e5e16da753b57d6",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/scenario.md": {
+    "mtime": 1784427045.327671,
+    "ast_hash": "07c2b90874a38e5c925dfdf3f7086a66",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0001-editorial-orchestration-aggregate/src/VENDORING.md": {
+    "mtime": 1784427899.7139165,
+    "ast_hash": "718e8858232340dddc3d7c3da8ac77dc",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0002-real-editorial-production-trial/README.md": {
+    "mtime": 1784430632.5229635,
+    "ast_hash": "5d17fce42d98b7812fa5edf590936df7",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0002-real-editorial-production-trial/VENDORING.md": {
+    "mtime": 1784431527.9263878,
+    "ast_hash": "9c4685128ee5fc8fff6e777eda08ed52",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0002-real-editorial-production-trial/case-01-dominio-experto.md": {
+    "mtime": 1784431686.6058462,
+    "ast_hash": "edc150fff97cbc9b8166676826989a42",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0002-real-editorial-production-trial/case-01b-dominio-experto-2026.md": {
+    "mtime": 1784433291.7813945,
+    "ast_hash": "f3f15edc4a8e0ab63fd43af919ab3ce7",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0002-real-editorial-production-trial/editorial-package-validation-design.md": {
+    "mtime": 1784434768.1059477,
+    "ast_hash": "2cea355b9b2baa68bb284689d64d2151",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0002-real-editorial-production-trial/editorial-package-validation-results.md": {
+    "mtime": 1784435840.9886432,
+    "ast_hash": "24552921ea1d8c0827038af595cd3047",
+    "semantic_hash": ""
+  },
+  "planning/spikes/0002-real-editorial-production-trial/product-pause-guion-vs-articulo.md": {
+    "mtime": 1784433837.8213634,
+    "ast_hash": "ecadd05fecb16a2a7939977444c4f88f",
+    "semantic_hash": ""
+  },
+  "planning/spikes/README.md": {
+    "mtime": 1784466893.203838,
+    "ast_hash": "18316a8a57c66b12bde9fe40ecd396ce",
+    "semantic_hash": ""
+  }
+}
