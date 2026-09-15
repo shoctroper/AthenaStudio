@@ -3,3 +3,7 @@
 graphify-out/cache/
 graphify-out/2*/
 /graphify-out/graph.json
+# macOS y salidas de build de los spikes
+.DS_Store
+[Bb]in/
+[Oo]bj/
